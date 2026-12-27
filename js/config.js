@@ -1,9 +1,14 @@
 const PER_PAGE = 50;
-const PAGES_PER_GENRE = 1;
-const PAGES_PER_TAG = 1;
+const PAGES_PER_GENRE = 2; // each page is PER_PAGE anime, and AniList allows at most 50 per page
+const PAGES_PER_TAG = 2;
 const GENRES_TO_FETCH_COUNT = 6;
 const TAGS_TO_FETCH_COUNT = 8;
 const MAX_RECOMMENDATIONS = 30;
+
+const RATE_LIMIT = 30; // searches AniList allows per minute
+const MAX_SEARCHES_PER_REQUEST = 15;
+const MAX_RETRIES = 3;
+const CACHE_DAYS = 7;
 
 const SHRINKAGE_K = 8;
 const TAG_SHRINKAGE_K = 2;

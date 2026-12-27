@@ -8,12 +8,20 @@ usernameInput.addEventListener("keypress", (e) => {
   }
 });
 
+onRateLimitWait = (seconds) => showLoading(seconds
+  ? `AniList's limit of requests per minute was reached. Continuing in ${seconds} s...`
+  : "Generating recommendations...");
+
+function showLoading(text) {
+  results.innerHTML = `<p class="loading-text">${text}</p>`;
+}
+
 fetchBtn.addEventListener("click", async () => {
   const username = document.getElementById("username").value.trim();
   if (!username) return alert("Enter username");
 
   fetchBtn.disabled = true;
-  results.innerHTML = `<p class="loading-text">Generating recommendations...</p>`;
+  showLoading("Generating recommendations...");
 
   try {
     const { final } = await recommend(username, MAX_RECOMMENDATIONS);

@@ -82,13 +82,10 @@ async function recommend(username) {
   const TAGS_TO_FETCH = tagsSorted.slice(0, TAGS_TO_FETCH_COUNT);
 
   // fetch candidates
-  const genrePromises = GENRES_TO_FETCH.map(g =>
-    fetchCandidates({ type: "genre", value: g, pages: PAGES_PER_GENRE })
-  );
-  const tagPromises = TAGS_TO_FETCH.map(t =>
-    fetchCandidates({ type: "tag", value: t, pages: PAGES_PER_TAG })
-  );
-  const allFetches = await Promise.all([...genrePromises, ...tagPromises]);
+  const allFetches = await fetchCandidates([
+    ...GENRES_TO_FETCH.map(g => ({ type: "genre", value: g, pages: PAGES_PER_GENRE })),
+    ...TAGS_TO_FETCH.map(t => ({ type: "tag", value: t, pages: PAGES_PER_TAG })),
+  ]);
 
   // dedupe into a candidate map
   const candidateMap = new Map();
